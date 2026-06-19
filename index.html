@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Registration Form</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#0d6efd,#ffffff);
+    overflow:hidden;
+}
+
+/* Flying Circles */
+.circle{
+    position:absolute;
+    border-radius:50%;
+    background:rgba(255,255,255,0.3);
+    animation:fly 12s linear infinite;
+}
+
+.circle:nth-child(1){
+    width:80px;
+    height:80px;
+    left:10%;
+    animation-duration:10s;
+}
+
+.circle:nth-child(2){
+    width:120px;
+    height:120px;
+    left:70%;
+    animation-duration:15s;
+}
+
+.circle:nth-child(3){
+    width:60px;
+    height:60px;
+    left:40%;
+    animation-duration:12s;
+}
+
+@keyframes fly{
+    0%{
+        transform:translateY(100vh) rotate(0deg);
+        opacity:0;
+    }
+    20%{
+        opacity:1;
+    }
+    100%{
+        transform:translateY(-120vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+.container{
+    width:420px;
+    padding:30px;
+    background:rgba(255,255,255,0.2);
+    backdrop-filter:blur(12px);
+    border-radius:20px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.2);
+    z-index:1;
+}
+
+.container h2{
+    text-align:center;
+    color:#fff;
+    margin-bottom:25px;
+}
+
+.input-box{
+    position:relative;
+    margin-bottom:18px;
+}
+
+.input-box i{
+    position:absolute;
+    left:15px;
+    top:15px;
+    color:#0d6efd;
+}
+
+.input-box input,
+.input-box select{
+    width:100%;
+    padding:12px 12px 12px 45px;
+    border:none;
+    border-radius:10px;
+    outline:none;
+    background:#fff;
+    font-size:15px;
+}
+
+.btn{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    background:#0d6efd;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.btn:hover{
+    background:#084298;
+}
+
+.footer{
+    text-align:center;
+    color:white;
+    margin-top:15px;
+    font-size:14px;
+}
+</style>
+</head>
+<body>
+
+<div class="circle"></div>
+<div class="circle"></div>
+<div class="circle"></div>
+
+<div class="container">
+    <h2><i class="fas fa-user-graduate"></i> Student Registration</h2>
+
+    <form>
+        <div class="input-box">
+            <i class="fas fa-user"></i>
+            <input type="text" placeholder="Full Name" required>
+        </div>
+
+        <div class="input-box">
+            <i class="fas fa-envelope"></i>
+            <input type="email" placeholder="Email Address" required>
+        </div>
+
+        <div class="input-box">
+            <i class="fas fa-phone"></i>
+            <input type="tel" placeholder="Phone Number" required>
+        </div>
+
+        <div class="input-box">
+            <i class="fas fa-book"></i>
+            <select required>
+                <option value="">Select Course</option>
+                <option>Computer Science</option>
+                <option>Engineering</option>
+                <option>Business</option>
+                <option>Medicine</option>
+            </select>
+        </div>
+
+        <div class="input-box">
+            <i class="fas fa-lock"></i>
+            <input type="password" placeholder="Password" required>
+        </div>
+
+        <button type="submit" class="btn">
+            <i class="fas fa-paper-plane"></i> Register
+        </button>
+    </form>
+
+    <div class="footer">
+        Welcome Students 🎓
+    </div>
+</div>
+
+</body>
+</html>
